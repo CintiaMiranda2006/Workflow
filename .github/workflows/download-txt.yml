@@ -1,0 +1,24 @@
+name: Download arquivos MD
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types:
+      - jira-card-moved
+
+jobs:
+  download-files:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Listar arquivos baixados
+        run: ls -la
+
+      - name: Mostrar receita
+        run: cat receita_cuscuz.md
+
+      - name: Mostrar títulos
+        run: cat titulos_corinthians.md
